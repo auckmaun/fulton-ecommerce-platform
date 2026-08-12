@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import path, re_path
 from . import views
 from . import api_views
 
@@ -9,5 +9,6 @@ urlpatterns = [
     
     # Frontend views
     path('', views.home, name='home'),
+    re_path(r'^dashboard/(?P<path>.*)$', views.dashboard, name='dashboard'),
     path('legacy/', views.legacy_home, name='legacy_home'),
 ]
