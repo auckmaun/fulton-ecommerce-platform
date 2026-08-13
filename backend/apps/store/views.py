@@ -1,10 +1,22 @@
-from django.shortcuts import render
+from django.views.generic import TemplateView
 
-def home(request):
-    return render(request, 'store/landing.html')
+class HomeView(TemplateView):
+    template_name = 'store/index.html'
 
-def dashboard(request, path=''):
-    return render(request, 'store/dashboard.html')
+class NosotrosView(TemplateView):
+    template_name = 'store/nosotros.html'
 
-def legacy_home(request):
-    return render(request, 'store/index.html')
+class ProductosView(TemplateView):
+    template_name = 'store/productos.html'
+
+class ProductoView(TemplateView):
+    template_name = 'store/producto.html'
+
+class ContactoView(TemplateView):
+    template_name = 'store/contacto.html'
+
+class CarritoView(TemplateView):
+    template_name = 'store/carrito.html'
+
+class CheckoutView(TemplateView):
+    template_name = 'store/checkout.html'

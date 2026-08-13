@@ -1,0 +1,61 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block page_id %}productos{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Catálogo</div>
+    <h1>Productos Fulton Safe</h1>
+    <p class="text-muted" style="max-width:640px;">Cajas fuertes, cofres, bóvedas y accesorios de seguridad fabricados en México. Filtra por categoría, precio o disponibilidad.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="catalog-layout">
+      <!-- FILTROS -->
+      <aside class="filters-panel">
+        <div class="filter-group">
+          <h4>Buscar</h4>
+          <input type="text" class="input-field" id="searchInput" placeholder="Nombre o modelo..." style="width:100%;">
+        </div>
+        <div class="filter-group">
+          <h4>Categoría</h4>
+          <label class="filter-option"><input type="radio" name="cat" value="" checked> Todas las categorías</label>
+          <div id="catFilters"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Precio máximo</h4>
+          <input type="range" min="1000" max="17000" step="500" value="17000" class="price-range" id="priceRange">
+          <div class="price-range-values"><span>$1,000</span><span id="priceValue">$17,000+</span></div>
+        </div>
+        <div class="filter-group">
+          <h4>Disponibilidad</h4>
+          <label class="filter-option"><input type="checkbox" id="onlyStock"> Solo con existencia</label>
+        </div>
+        <button class="btn btn-ghost btn-block" id="clearFilters">Limpiar filtros</button>
+      </aside>
+
+      <!-- GRID -->
+      <div>
+        <div class="products-toolbar">
+          <span class="results-count" id="resultsCount">Mostrando productos</span>
+          <div class="toolbar-controls">
+            <select class="select-field" id="sortSelect">
+              <option value="relevance">Ordenar por relevancia</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="rating">Mejor calificados</option>
+              <option value="name">Nombre A-Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

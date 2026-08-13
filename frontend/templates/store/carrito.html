@@ -1,0 +1,101 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block page_id %}productos{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Tu compra</div>
+    <h1>Carrito de compras</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div id="cartWrapper"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function renderCart() {
+    const items = fsCartDetailed();
+    const wrapper = document.getElementById("cartWrapper");
+
+    if (items.length === 0) {
+      wrapper.innerHTML = `
+        <div class="empty-state">
+          ${fsIcon("cart")}
+          <h3>Tu carrito está vacío</h3>
+          <p class="text-muted">Explora nuestro catálogo y encuentra la solución de seguridad ideal.</p>
+          <a href="productos.html" class="btn btn-primary">Ver catálogo</a>
+        </div>`;
+      return;
+    }
+
+    const subtotal = fsCartSubtotal();
+    const iva = subtotal * 0.16;
+    const shipping = subtotal > 8000 ? 0 : 450;
+    const total = subtotal + iva + shipping;
+
+    wrapper.innerHTML = `
+      <div class="cart-layout">
+        <div class="card">
+          <div id="cartItems"></div>
+        </div>
+        <div class="card summary-card">
+          <h3 style="margin-bottom:18px;">Resumen del pedido</h3>
+          <div class="summary-row"><span>Subtotal</span><span>${fsFormatPrice(subtotal)}</span></div>
+          <div class="summary-row"><span>IVA (16%)</span><span>${fsFormatPrice(iva)}</span></div>
+          <div class="summary-row"><span>Envío</span><span>${shipping === 0 ? "Gratis" : fsFormatPrice(shipping)}</span></div>
+          <div class="summary-total"><span>Total</span><strong>${fsFormatPrice(total)}</strong></div>
+          <a href="checkout.html" class="btn btn-primary btn-block btn-lg">Proceder al pago ${fsIcon("arrowRight")}</a>
+          <a href="productos.html" class="btn btn-ghost btn-block" style="margin-top:10px;">Seguir comprando</a>
+          <p class="text-muted" style="font-size:12.5px; margin-top:16px;">Envío gratis en compras mayores a ${fsFormatPrice(8000)}.</p>
+        </div>
+      </div>`;
+
+    document.getElementById("cartItems").innerHTML = items
+      .map(
+        (i) => `
+      <div class="cart-item" data-id="${i.id}">
+        <div class="cart-thumb">${fsIcon(i.icon)}</div>
+        <div class="cart-info">
+          <h4><a href="producto.html?id=${i.id}">${i.name}</a></h4>
+          <span>${fsFormatPrice(i.price)} c/u · SKU ${i.sku}</span>
+          <div class="qty-stepper" style="margin-top:10px;">
+            <button type="button" class="qty-dec">−</button>
+            <input type="text" value="${i.qty}" readonly>
+            <button type="button" class="qty-inc">+</button>
+          </div>
+        </div>
+        <div class="cart-price">${fsFormatPrice(i.lineTotal)}</div>
+        <button class="cart-remove icon-btn" aria-label="Eliminar">${fsIcon("trash")}</button>
+      </div>`
+      )
+      .join("");
+
+    document.querySelectorAll(".cart-item").forEach((row) => {
+      const id = row.dataset.id;
+      row.querySelector(".qty-dec").addEventListener("click", () => {
+        const item = fsGetCart().find((c) => c.id === id);
+        fsSetQty(id, Math.max(1, item.qty - 1));
+        renderCart();
+      });
+      row.querySelector(".qty-inc").addEventListener("click", () => {
+        const item = fsGetCart().find((c) => c.id === id);
+        fsSetQty(id, item.qty + 1);
+        renderCart();
+      });
+      row.querySelector(".cart-remove").addEventListener("click", () => {
+        fsRemoveFromCart(id);
+        renderCart();
+      });
+    });
+  }
+
+  renderCart();
+</script>
+{% endblock %}

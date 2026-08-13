@@ -1,0 +1,143 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block page_id %}productos{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Finalizar compra</div>
+    <h1>Checkout</h1>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container" id="checkoutContainer">
+
+    <!-- Vista: carrito vacío -->
+    <div id="emptyView" class="empty-state" style="display:none;"></div>
+
+    <!-- Vista: formulario -->
+    <div id="formView">
+      <div class="steps-row">
+        <div class="step-pill active" id="stepA">1. Datos y envío</div>
+        <div class="step-pill" id="stepB">2. Pago</div>
+        <div class="step-pill" id="stepC">3. Confirmación</div>
+      </div>
+
+      <div class="checkout-layout">
+        <form id="checkoutForm" novalidate>
+          <div class="card" style="margin-bottom:20px;">
+            <h3 style="margin-bottom:18px;">Datos de contacto y envío</h3>
+            <div class="form-grid">
+              <div class="form-field">
+                <label>Nombre completo</label>
+                <input type="text" class="input-field" name="fullname" required>
+                <span class="field-error">Ingresa tu nombre completo.</span>
+              </div>
+              <div class="form-field">
+                <label>Correo electrónico</label>
+                <input type="email" class="input-field" name="email" required>
+                <span class="field-error">Ingresa un correo válido.</span>
+              </div>
+              <div class="form-field">
+                <label>Teléfono</label>
+                <input type="tel" class="input-field" name="phone" required>
+                <span class="field-error">Ingresa un teléfono a 10 dígitos.</span>
+              </div>
+              <div class="form-field">
+                <label>Empresa (opcional)</label>
+                <input type="text" class="input-field" name="company">
+              </div>
+              <div class="form-field full">
+                <label>Dirección</label>
+                <input type="text" class="input-field" name="address" placeholder="Calle, número, colonia" required>
+                <span class="field-error">Ingresa tu dirección.</span>
+              </div>
+              <div class="form-field">
+                <label>Ciudad</label>
+                <input type="text" class="input-field" name="city" required>
+                <span class="field-error">Ingresa tu ciudad.</span>
+              </div>
+              <div class="form-field">
+                <label>Estado</label>
+                <input type="text" class="input-field" name="state" required>
+                <span class="field-error">Ingresa tu estado.</span>
+              </div>
+              <div class="form-field">
+                <label>Código postal</label>
+                <input type="text" class="input-field" name="zip" required>
+                <span class="field-error">Ingresa tu código postal.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-bottom:18px;">Método de pago</h3>
+            <div class="pay-options">
+              <label class="pay-option">
+                <input type="radio" name="payment" value="tarjeta" checked>
+                <span data-icon="card"></span>
+                <span>Tarjeta</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="transferencia">
+                <span data-icon="transfer"></span>
+                <span>Transferencia</span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="payment" value="efectivo">
+                <span data-icon="cash"></span>
+                <span>Efectivo (OXXO)</span>
+              </label>
+            </div>
+
+            <div id="cardFields" class="form-grid" style="margin-top:16px;">
+              <div class="form-field full">
+                <label>Número de tarjeta</label>
+                <input type="text" class="input-field" name="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                <span class="field-error">Ingresa un número de tarjeta válido.</span>
+              </div>
+              <div class="form-field">
+                <label>Vencimiento</label>
+                <input type="text" class="input-field" name="cardExp" placeholder="MM/AA" maxlength="5">
+                <span class="field-error">Formato MM/AA.</span>
+              </div>
+              <div class="form-field">
+                <label>CVV</label>
+                <input type="text" class="input-field" name="cardCvv" placeholder="123" maxlength="4">
+                <span class="field-error">CVV inválido.</span>
+              </div>
+            </div>
+            <p class="text-muted" style="font-size:12.5px; margin-top:6px;">Este es un checkout de demostración: no se procesan pagos reales ni se almacenan datos bancarios.</p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:24px;" id="submitBtn">Confirmar pedido</button>
+        </form>
+
+        <div class="card summary-card">
+          <h3 style="margin-bottom:16px;">Tu pedido</h3>
+          <div id="orderItems"></div>
+          <div class="summary-row" style="margin-top:10px;"><span>Subtotal</span><span id="sumSubtotal"></span></div>
+          <div class="summary-row"><span>IVA (16%)</span><span id="sumIva"></span></div>
+          <div class="summary-row"><span>Envío</span><span id="sumShip"></span></div>
+          <div class="summary-total"><span>Total</span><strong id="sumTotal"></strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista: confirmación -->
+    <div id="confirmView" style="display:none;">
+      <div class="card confirm-box">
+        <div class="confirm-icon" id="confirmIcon"></div>
+        <h2>¡Gracias por tu compra!</h2>
+        <p class="text-muted">Tu pedido <strong id="orderNumber" style="color:var(--fs-gold-400);"></strong> fue registrado correctamente. Nuestro equipo se pondrá en contacto contigo para coordinar la instalación.</p>
+        <div class="flex gap-12" style="justify-content:center; margin-top:24px; flex-wrap:wrap;">
+          <a href="{% url 'store:productos' %}" class="btn btn-outline">Seguir comprando</a>
+          <a href="{% url 'store:home' %}" class="btn btn-primary">Volver al inicio</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

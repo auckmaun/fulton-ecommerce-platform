@@ -1,0 +1,134 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block page_id %}contacto{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Contacto</div>
+    <h1>Hablemos de tu proyecto de seguridad</h1>
+    <p class="text-muted" style="max-width:620px;">Escríbenos y un asesor especializado te ayudará a encontrar la solución adecuada.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-layout">
+      <div>
+        <div class="card">
+          <h3 style="margin-bottom:6px;">Contáctanos</h3>
+          <p class="text-muted" style="margin-bottom:0;">Estamos para ayudarte en cada paso.</p>
+
+          <div class="contact-item">
+            <div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v2a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 1h2a2 2 0 0 1 2 1.7c.1 1.1.4 2.2.7 3.2a2 2 0 0 1-.5 2.1L7 9.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c1 .3 2.1.6 3.2.7A2 2 0 0 1 22 16.9Z"/></svg></div>
+            <div>
+              <h4>Teléfonos</h4>
+              <p><a href="tel:+523338534399">(33) 38-53-43-99</a><br><a href="tel:+523332802543">(33) 32-80-25-43</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></div>
+            <div>
+              <h4>Correo electrónico</h4>
+              <p><a href="mailto:ventas@fultonsafe.com">ventas@fultonsafe.com</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10.5c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10.5" r="2.6"/></svg></div>
+            <div>
+              <h4>Dirección</h4>
+              <p>Av. Zoquipan No. 90, Atemajac del Valle, Zapopan, Jalisco</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.3"/><path d="M12 7v5.3l3.6 2.1"/></svg></div>
+            <div>
+              <h4>Horario de atención</h4>
+              <p>Lunes a viernes, 9:00 – 18:00 hrs</p>
+            </div>
+          </div>
+
+          <div class="social-row">
+            <a class="icon-btn" href="https://www.facebook.com/FultonSafeCo/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.5 21v-7.6h2.6l.4-3h-3v-1.9c0-.9.2-1.5 1.6-1.5h1.5V4.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v3h2.7V21h2.8Z"/></svg></a>
+            <a class="icon-btn" href="https://www.instagram.com/fulton_safe/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+            <a class="icon-btn" href="https://wa.me/523338534399" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.1 8.1 0 0 1-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg></a>
+          </div>
+        </div>
+
+        <div class="map-frame">Mapa de ubicación — Zapopan, Jalisco</div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:6px;">Envíanos un mensaje</h3>
+        <p class="text-muted">Respondemos en menos de 24 horas hábiles.</p>
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label>Nombre</label>
+              <input type="text" class="input-field" name="name" required>
+              <span class="field-error">Ingresa tu nombre.</span>
+            </div>
+            <div class="form-field">
+              <label>Email</label>
+              <input type="email" class="input-field" name="email" required>
+              <span class="field-error">Ingresa un correo válido.</span>
+            </div>
+            <div class="form-field">
+              <label>Teléfono</label>
+              <input type="tel" class="input-field" name="phone" required>
+              <span class="field-error">Ingresa un teléfono a 10 dígitos.</span>
+            </div>
+            <div class="form-field">
+              <label>Motivo</label>
+              <select class="select-field" name="reason" style="width:100%;">
+                <option>Cotización</option>
+                <option>Soporte técnico</option>
+                <option>Mantenimiento</option>
+                <option>Distribución / mayoreo</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="form-field full">
+              <label>Mensaje</label>
+              <textarea class="input-field" name="message" required placeholder="Cuéntanos sobre tu proyecto..."></textarea>
+              <span class="field-error">Escribe tu mensaje.</span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg">Enviar mensaje</button>
+          <div class="form-msg ok" id="formOk">¡Gracias! Tu mensaje fue enviado, un asesor te contactará pronto.</div>
+          <div class="form-msg err" id="formErr">Por favor revisa los campos marcados en rojo.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const form = document.getElementById("contactForm");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    let valid = true;
+    form.querySelectorAll("[required]").forEach((el) => {
+      el.classList.remove("invalid");
+      if (!el.value.trim()) { el.classList.add("invalid"); valid = false; }
+    });
+    const email = form.querySelector('[name="email"]');
+    if (email.value && !/^\S+@\S+\.\S+$/.test(email.value)) { email.classList.add("invalid"); valid = false; }
+    const phone = form.querySelector('[name="phone"]');
+    if (phone.value && !/^\d{10}$/.test(phone.value.replace(/\D/g, ""))) { phone.classList.add("invalid"); valid = false; }
+
+    document.getElementById("formOk").classList.remove("show");
+    document.getElementById("formErr").classList.remove("show");
+
+    if (valid) {
+      document.getElementById("formOk").classList.add("show");
+      form.reset();
+    } else {
+      document.getElementById("formErr").classList.add("show");
+    }
+  });
+</script>
+{% endblock %}

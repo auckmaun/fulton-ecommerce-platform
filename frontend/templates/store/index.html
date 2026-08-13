@@ -1,6 +1,8 @@
 {% extends 'store/base.html' %}
 {% load static %}
 
+{% block page_id %}home{% endblock %}
+
 {% block content %}
 <!-- ================= HERO ================= -->
 <section class="hero">
@@ -10,8 +12,8 @@
       <h1>Fabricamos su <em>seguridad</em>, protegemos lo que más importa</h1>
       <p class="lead">Diseño, fabricación e instalación de cajas fuertes, bóvedas y sistemas de seguridad a la medida de hogares, comercios e industria en todo México.</p>
       <div class="hero-cta">
-        <a href="#" class="btn btn-primary btn-lg">Ver catálogo <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#" class="btn btn-outline btn-lg">Cotizar proyecto</a>
+        <a href="{% url 'store:productos' %}" class="btn btn-primary btn-lg">Ver catálogo <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="{% url 'store:contacto' %}" class="btn btn-outline btn-lg">Cotizar proyecto</a>
       </div>
       <div class="hero-stats">
         <div><strong>49+</strong><span>Años de experiencia</span></div>
@@ -68,20 +70,35 @@
       <p>Del hogar a la industria: contamos con una línea completa de productos de seguridad.</p>
     </div>
     <div class="cat-grid">
-      <a class="cat-card" href="#">
+      <a class="cat-card" href="{% url 'store:productos' %}?cat=cajas-fuertes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
         <strong>Cajas Fuertes</strong><span>Comercial &amp; oficina</span>
       </a>
-      <!-- Other categories... (simplified for now as they will be dynamic later) -->
-      <a class="cat-card" href="#">
+      <a class="cat-card" href="{% url 'store:productos' %}?cat=cofres">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
         <strong>Cofres de Seguridad</strong><span>Hogar &amp; documentos</span>
       </a>
-      <a class="cat-card" href="#">
+      <a class="cat-card" href="{% url 'store:productos' %}?cat=bovedas">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
         <strong>Bóvedas</strong><span>Alta seguridad</span>
       </a>
-      <a class="cat-card" href="#">
+      <a class="cat-card" href="{% url 'store:productos' %}?cat=armeros">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+        <strong>Cajas para Armas</strong><span>Resguardo responsable</span>
+      </a>
+      <a class="cat-card" href="{% url 'store:productos' %}?cat=hoteleria">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 11h16"/></svg>
+        <strong>Módulos Hoteleros</strong><span>Hospedaje &amp; turismo</span>
+      </a>
+      <a class="cat-card" href="{% url 'store:productos' %}?cat=mobiliario">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M6 16h12"/></svg>
+        <strong>Archiveros</strong><span>Mobiliario de oficina</span>
+      </a>
+      <a class="cat-card" href="{% url 'store:productos' %}?cat=cerraduras">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <strong>Cerraduras</strong><span>Digitales y mecánicas</span>
+      </a>
+      <a class="cat-card" href="{% url 'store:productos' %}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         <strong>Ver todo el catálogo</strong><span>46+ modelos disponibles</span>
       </a>
@@ -111,7 +128,7 @@
       </div>
       <div class="flex gap-12" style="flex-wrap:wrap;">
         <a href="#" class="btn btn-ghost">Descargar catálogo <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13m0 0-4.5-4.5M12 16l4.5-4.5"/><path d="M4 18v1.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V18"/></svg></a>
-        <a href="#" class="btn btn-primary">Solicitar cotización</a>
+        <a href="{% url 'store:contacto' %}" class="btn btn-primary">Solicitar cotización</a>
       </div>
     </div>
   </div>
@@ -127,11 +144,12 @@
     </blockquote>
   </div>
 </section>
+
+<!-- ================= FOOTER ================= -->
 {% endblock %}
 
-{% block extra_js %}
+{% block extra_scripts %}
 <script>
-  // Temporal script for featured products until we connect to Django ORM
   const featured = fsLoadProducts()
     .slice()
     .sort((a, b) => b.rating - a.rating)

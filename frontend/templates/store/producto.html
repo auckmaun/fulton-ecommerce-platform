@@ -1,0 +1,106 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block page_id %}productos{% endblock %}
+
+{% block content %}
+<section class="section" id="productSection" style="padding-bottom:40px;">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'store:home' %}">Inicio</a> / <a href="{% url 'store:productos' %}">Productos</a> / <span id="crumbCat"></span> / <span id="crumbName"></span>
+    </div>
+    <div class="pd-grid" id="pdGrid"></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">También te puede interesar</div>
+      <h2>Productos relacionados</h2>
+    </div>
+    <div class="product-grid" id="relatedGrid"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  const id = new URLSearchParams(window.location.search).get("id");
+  const products = fsLoadProducts();
+  const product = products.find((p) => p.id === id) || products[0];
+
+  document.title = `${product.name} | Fulton Safe`;
+  document.getElementById("crumbCat").innerHTML = `<a href="productos.html?cat=${product.category}">${fsGetCategoryName(product.category)}</a>`;
+  document.getElementById("crumbName").textContent = product.name;
+
+  const stockClass = product.stock === 0 ? "out" : product.stock <= 5 ? "low" : "in";
+  const stockLabel = product.stock === 0 ? "Agotado" : product.stock <= 5 ? `Últimas ${product.stock} piezas` : `${product.stock} piezas disponibles`;
+
+  document.getElementById("pdGrid").innerHTML = `
+    <div class="pd-media">${fsIcon(product.icon)}</div>
+    <div>
+      <span class="pd-sku">SKU: ${product.sku}</span>
+      <h1 class="pd-title">${product.name}</h1>
+      <div class="flex items-center gap-12" style="margin-bottom:14px;">
+        <div class="product-rating">${fsIcon("star")} ${product.rating.toFixed(1)} de 5</div>
+        <span class="stock-tag ${stockClass}">${stockLabel}</span>
+      </div>
+      <div class="pd-price">${fsFormatPrice(product.price)} <small style="font-size:14px; color:var(--fs-steel-400); font-weight:500;">MXN + IVA</small></div>
+      <p class="pd-desc">${product.description}</p>
+      <ul class="pd-features">
+        ${product.features.map((f) => `<li>${fsIcon("check")}<span>${f}</span></li>`).join("")}
+      </ul>
+      <div class="pd-actions">
+        <div class="qty-stepper">
+          <button type="button" id="qtyMinus">−</button>
+          <input type="text" id="qtyInput" value="1" readonly>
+          <button type="button" id="qtyPlus">+</button>
+        </div>
+        <button class="btn btn-primary btn-lg" id="addBtn" ${product.stock === 0 ? "disabled" : ""}>
+          ${fsIcon("cart")} Agregar al carrito
+        </button>
+        <a href="carrito.html" class="btn btn-outline btn-lg">Ir al carrito</a>
+      </div>
+      <div class="pd-meta">
+        <div><strong>Envío</strong>A todo México</div>
+        <div><strong>Instalación</strong>Incluida en zona metropolitana</div>
+        <div><strong>Garantía</strong>De fábrica, 2 años</div>
+        <div><strong>Categoría</strong>${fsGetCategoryName(product.category)}</div>
+      </div>
+    </div>
+  `;
+
+  let qty = 1;
+  const qtyInput = document.getElementById("qtyInput");
+  document.getElementById("qtyMinus").addEventListener("click", () => { qty = Math.max(1, qty - 1); qtyInput.value = qty; });
+  document.getElementById("qtyPlus").addEventListener("click", () => { qty = Math.min(product.stock || 99, qty + 1); qtyInput.value = qty; });
+  document.getElementById("addBtn").addEventListener("click", () => fsAddToCart(product.id, qty));
+
+  const related = products.filter((p) => p.category === product.category && p.id !== product.id).slice(0, 3);
+  document.getElementById("relatedGrid").innerHTML = related.map((p) => {
+    const sc = p.stock === 0 ? "out" : p.stock <= 5 ? "low" : "in";
+    const sl = p.stock === 0 ? "Agotado" : p.stock <= 5 ? `Últimas ${p.stock} piezas` : "Disponible";
+    return `
+    <div class="product-card">
+      <div class="product-media">
+        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+        <a href="producto.html?id=${p.id}">${fsIcon(p.icon)}</a>
+      </div>
+      <div class="product-body">
+        <span class="product-cat">${fsGetCategoryName(p.category)}</span>
+        <h3 class="product-title"><a href="producto.html?id=${p.id}">${p.name}</a></h3>
+        <p class="product-desc">${p.short}</p>
+        <div class="flex justify-between items-center">
+          <div class="product-rating">${fsIcon("star")} ${p.rating.toFixed(1)}</div>
+          <span class="stock-tag ${sc}">${sl}</span>
+        </div>
+        <div class="product-footer">
+          <div class="product-price">${fsFormatPrice(p.price)}<small>MXN + IVA</small></div>
+          <button class="add-btn" onclick="fsAddToCart('${p.id}')" aria-label="Agregar al carrito">${fsIcon("plus")}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("") || `<p class="text-muted">No hay productos relacionados por ahora.</p>`;
+</script>
+{% endblock %}
