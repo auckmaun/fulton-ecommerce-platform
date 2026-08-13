@@ -15,7 +15,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 # Core
 # =============================================================================
 
-SECRET_KEY = 'django-insecure-f3!72#-38&joq6sg3(h%fhv$+^p_e)yu2nr88!g#u+c7q2s)u+'
+from decouple import config
+
+SECRET_KEY = config('SECRET_KEY', default='django-insecure-fallback-key-do-not-use-in-prod')
+DEBUG = config('DEBUG', default=False, cast=bool)
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
@@ -29,16 +32,21 @@ WSGI_APPLICATION = 'config.wsgi.application'
 # =============================================================================
 
 INSTALLED_APPS = [
-    'django.contrib.admin',
+    'config.admin_apps.FultonAdminConfig',
     'django.contrib.auth',
     'django.contrib.contenttypes',
+    'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
     # Third-party
     'rest_framework',
     # Local
     'apps.store',
+    'apps.dashboard',
+    'apps.users',
 ]
+
+AUTH_USER_MODEL = 'users.CustomUser'
 
 
 # =============================================================================
@@ -70,6 +78,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'apps.store.context_processors.cart',
             ],
         },
     },
@@ -151,5 +160,23 @@ CSRF_TRUSTED_ORIGINS = []
 MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    },
+}
+
+# =============================================================================
+# Logging
+# =============================================================================
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'WARNING',
     },
 }

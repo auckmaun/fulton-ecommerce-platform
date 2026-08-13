@@ -1,0 +1,62 @@
+{% extends "admin/index.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" type="text/css" href="{% static 'store/css/admin-custom.css' %}">
+{% endblock %}
+
+{% block content_title %}
+    <h1>Panel de Control | Fulton Safe</h1>
+{% endblock %}
+
+{% block content %}
+<div id="content-main">
+    
+    <!-- DASHBOARD METRICS -->
+    <div class="fulton-dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <div class="stat-info">
+                <h3>Total Productos</h3>
+                <p class="stat-value">{{ total_products }}</p>
+            </div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🏷️</div>
+            <div class="stat-info">
+                <h3>Categorías</h3>
+                <p class="stat-value">{{ total_categories }}</p>
+            </div>
+        </div>
+        
+        <div class="stat-card {% if low_stock_products > 0 %}warning{% endif %}">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-info">
+                <h3>Stock Bajo (≤ 5)</h3>
+                <p class="stat-value">{{ low_stock_products }}</p>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-info">
+                <h3>Destacados</h3>
+                <p class="stat-value">{{ featured_products }}</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="admin-quick-actions">
+        <a href="{% url 'admin:store_product_add' %}" class="quick-btn">+ Añadir Producto</a>
+        <a href="{% url 'store:home' %}" target="_blank" class="quick-btn outline">Ver Tienda Pública</a>
+    </div>
+
+    <hr class="dashboard-divider">
+    
+    <h2>Administración de Base de Datos</h2>
+    <!-- This renders the default Django apps list -->
+    {{ block.super }}
+</div>
+{% endblock %}

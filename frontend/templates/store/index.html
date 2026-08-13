@@ -1,186 +1,147 @@
-{% extends 'store/base.html' %}
+{% extends "store/base.html" %}
 {% load static %}
 
-{% block page_id %}home{% endblock %}
-
 {% block content %}
-<!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">Fabricación mexicana desde 1975</div>
-      <h1>Fabricamos su <em>seguridad</em>, protegemos lo que más importa</h1>
-      <p class="lead">Diseño, fabricación e instalación de cajas fuertes, bóvedas y sistemas de seguridad a la medida de hogares, comercios e industria en todo México.</p>
-      <div class="hero-cta">
-        <a href="{% url 'store:productos' %}" class="btn btn-primary btn-lg">Ver catálogo <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="{% url 'store:contacto' %}" class="btn btn-outline btn-lg">Cotizar proyecto</a>
-      </div>
-      <div class="hero-stats">
-        <div><strong>49+</strong><span>Años de experiencia</span></div>
-        <div><strong>1,350 m²</strong><span>Planta de producción</span></div>
-        <div><strong>46+</strong><span>Modelos de fabricación</span></div>
-      </div>
-    </div>
-    <div class="hero-art">
-      <div class="hero-safe">
-        <svg viewBox="0 0 64 64" fill="none" stroke="#c3d0e0" stroke-width="1.3"><rect x="6" y="6" width="52" height="52" rx="8"/><circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="3" fill="#c99a3a" stroke="none"/><path d="M32 21v4M32 39v4M21 32h4M39 32h4M24.5 24.5l2.8 2.8M36.7 36.7l2.8 2.8M24.5 39.5l2.8-2.8M36.7 27.3l2.8-2.8"/><rect x="12" y="12" width="7" height="7" rx="1.4"/><rect x="45" y="45" width="7" height="7" rx="1.4"/></svg>
-      </div>
-      <div class="hero-badge">
-        <span class="dot"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.7 4.5 5.5v6c0 5.3 3.4 9 7.5 10.3 4.1-1.3 7.5-5 7.5-10.3v-6L12 2.7Z"/><path d="m8.7 12.2 2.3 2.3 4.3-4.7"/></svg></span>
-        <div><strong>Garantía de fábrica</strong><span>Fabricación e instalación certificada</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= VALUE PROPS ================= -->
-<section class="section-tight">
-  <div class="container">
-    <div class="value-grid">
-      <div class="value-card">
-        <div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m2 9 10-5 10 5-10 5Z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 9v6"/></svg></div>
-        <h3>Consultoría profesional</h3>
-        <p>Analizamos tu operación y diseñamos la solución de seguridad adecuada a tu presupuesto y riesgo.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12.5V12a8 8 0 0 1 16 0v.5"/><rect x="2.5" y="12.5" width="4.5" height="7" rx="1.8"/><rect x="17" y="12.5" width="4.5" height="7" rx="1.8"/><path d="M19.5 19.5A6 6 0 0 1 13 24"/></svg></div>
-        <h3>Soporte técnico</h3>
-        <p>Equipo especializado disponible para instalación, configuración y atención a incidencias.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5L3 17.7 6.3 21l6.4-6.3a4 4 0 0 0 5-5.4l-3 3-2.5-.6-.6-2.5Z"/></svg></div>
-        <h3>Capacitación</h3>
-        <p>Formamos a tu personal en el uso correcto de cerraduras mecánicas y digitales.</p>
-      </div>
-      <div class="value-card">
-        <div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></div>
-        <h3>Mantenimiento</h3>
-        <p>Servicio preventivo y correctivo para asegurar el funcionamiento óptimo de tus equipos.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CATEGORÍAS ================= -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Catálogo</div>
-      <h2>Explora por categoría</h2>
-      <p>Del hogar a la industria: contamos con una línea completa de productos de seguridad.</p>
-    </div>
-    <div class="cat-grid">
-      <a class="cat-card" href="{% url 'store:productos' %}?cat=cajas-fuertes">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
-        <strong>Cajas Fuertes</strong><span>Comercial &amp; oficina</span>
-      </a>
-      <a class="cat-card" href="{% url 'store:productos' %}?cat=cofres">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
-        <strong>Cofres de Seguridad</strong><span>Hogar &amp; documentos</span>
-      </a>
-      <a class="cat-card" href="{% url 'store:productos' %}?cat=bovedas">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="12" cy="12" r="4"/></svg>
-        <strong>Bóvedas</strong><span>Alta seguridad</span>
-      </a>
-      <a class="cat-card" href="{% url 'store:productos' %}?cat=armeros">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
-        <strong>Cajas para Armas</strong><span>Resguardo responsable</span>
-      </a>
-      <a class="cat-card" href="{% url 'store:productos' %}?cat=hoteleria">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 11h16"/></svg>
-        <strong>Módulos Hoteleros</strong><span>Hospedaje &amp; turismo</span>
-      </a>
-      <a class="cat-card" href="{% url 'store:productos' %}?cat=mobiliario">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 10h12M6 16h12"/></svg>
-        <strong>Archiveros</strong><span>Mobiliario de oficina</span>
-      </a>
-      <a class="cat-card" href="{% url 'store:productos' %}?cat=cerraduras">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-        <strong>Cerraduras</strong><span>Digitales y mecánicas</span>
-      </a>
-      <a class="cat-card" href="{% url 'store:productos' %}">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        <strong>Ver todo el catálogo</strong><span>46+ modelos disponibles</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= PRODUCTOS DESTACADOS ================= -->
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow">Selección Fulton Safe</div>
-      <h2>Productos destacados</h2>
-      <p>Los modelos con mejor calificación y mayor demanda entre nuestros clientes.</p>
-    </div>
-    <div class="product-grid" id="featuredGrid"></div>
-  </div>
-</section>
-
-<!-- ================= CTA CATÁLOGO ================= -->
-<section class="section" style="padding-top:0">
-  <div class="container">
-    <div class="cta-band">
-      <div>
-        <h3>¿Necesitas asesoría para elegir tu modelo?</h3>
-        <p class="text-muted" style="margin:0;max-width:480px;">Descarga nuestro catálogo completo o solicita una cotización personalizada con nuestro equipo de ventas.</p>
-      </div>
-      <div class="flex gap-12" style="flex-wrap:wrap;">
-        <a href="#" class="btn btn-ghost">Descargar catálogo <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v13m0 0-4.5-4.5M12 16l4.5-4.5"/><path d="M4 18v1.5A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5V18"/></svg></a>
-        <a href="{% url 'store:contacto' %}" class="btn btn-primary">Solicitar cotización</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TESTIMONIO ================= -->
-<section class="section-tight">
-  <div class="container" style="max-width:820px; text-align:center;">
-    <div class="eyebrow" style="justify-content:center;">Desde 1975</div>
-    <blockquote class="quote-block" style="text-align:left;">
-      Nuestra meta es ofrecer a nuestros clientes un servicio de calidad total que supere ampliamente sus expectativas, adaptándonos a los cambios de un mercado cada vez más competitivo.
-      <cite>— Ing. Miguel Bretón Nieto, Fundador de Fulton Safe</cite>
-    </blockquote>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-{% endblock %}
-
-{% block extra_scripts %}
-<script>
-  const featured = fsLoadProducts()
-    .slice()
-    .sort((a, b) => b.rating - a.rating)
-    .slice(0, 6);
-
-  document.getElementById("featuredGrid").innerHTML = featured.map(fsProductCard).join("");
-
-  function fsProductCard(p) {
-    const stockClass = p.stock === 0 ? "out" : p.stock <= 5 ? "low" : "in";
-    const stockLabel = p.stock === 0 ? "Agotado" : p.stock <= 5 ? `Últimas ${p.stock} piezas` : "Disponible";
-    return `
-    <div class="product-card">
-      <div class="product-media">
-        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
-        <button class="product-wish" aria-label="Favorito">${fsIcon("heart")}</button>
-        <a href="producto.html?id=${p.id}">${fsIcon(p.icon)}</a>
-      </div>
-      <div class="product-body">
-        <span class="product-cat">${fsGetCategoryName(p.category)}</span>
-        <h3 class="product-title"><a href="producto.html?id=${p.id}">${p.name}</a></h3>
-        <p class="product-desc">${p.short}</p>
-        <div class="flex justify-between items-center">
-          <div class="product-rating">${fsIcon("star")} ${p.rating.toFixed(1)}</div>
-          <span class="stock-tag ${stockClass}">${stockLabel}</span>
+    <div class="wrap hero-grid">
+        <div class="reveal">
+            <div class="eyebrow">Seguridad · Ingeniería · Fabricación</div>
+            <h1>Protección que se construye.</h1>
+            <p class="lead">Soluciones de seguridad diseñadas y fabricadas para proteger lo que realmente importa. Una nueva experiencia digital para una empresa con décadas de oficio.</p>
+            <div class="actions">
+                <a class="btn primary" href="{% url 'store:productos' %}">Explorar catálogo</a>
+                <a class="btn secondary" href="#contacto">Hablar con un especialista</a>
+            </div>
         </div>
-        <div class="product-footer">
-          <div class="product-price">${fsFormatPrice(p.price)}<small>MXN + IVA</small></div>
-          <button class="add-btn" onclick="fsAddToCart('${p.id}')" aria-label="Agregar al carrito" ${p.stock === 0 ? "disabled" : ""}>${fsIcon("plus")}</button>
+        <div class="visual reveal">
+            <div class="glow"></div>
+            {% if top_products %}
+                <img src="{{ top_products.0.image.url }}" alt="{{ top_products.0.name }}" class="hero-product-img">
+            {% else %}
+                <div class="safe"><div class="dial"></div></div>
+            {% endif %}
         </div>
-      </div>
-    </div>`;
-  }
-</script>
+    </div>
+</section>
+
+<section id="soluciones">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div>
+                <div class="kicker">Más que una caja fuerte</div>
+                <h2>Seguridad a la medida.</h2>
+            </div>
+            <p>La propuesta conserva la esencia industrial de Fulton Safe, pero convierte el sitio en una herramienta comercial: clara, confiable y enfocada en convertir visitas en conversaciones.</p>
+        </div>
+        <div class="cards">
+            <article class="card reveal">
+                <span class="num">01 /</span>
+                <h3>Fabricación</h3>
+                <p>Cajas fuertes, cofres y soluciones especiales fabricadas con enfoque en resistencia, funcionalidad y necesidades específicas.</p>
+            </article>
+            <article class="card reveal">
+                <span class="num">02 /</span>
+                <h3>Ingeniería</h3>
+                <p>Diseño y consultoría para proyectos que requieren una solución de seguridad personalizada.</p>
+            </article>
+            <article class="card reveal">
+                <span class="num">03 /</span>
+                <h3>Servicio</h3>
+                <p>Instalación, mantenimiento correctivo y preventivo para extender la vida útil de los sistemas.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="productos" class="products">
+    <div class="wrap">
+        <div class="section-head reveal">
+            <div>
+                <div class="kicker">Catálogo Destacado</div>
+                <h2>Una familia de soluciones.</h2>
+            </div>
+            <p>Explora nuestras categorías de productos o ve directo a nuestro catálogo completo para encontrar el tipo de protección que necesitas.</p>
+        </div>
+        <div class="product-grid">
+            {% for category in categories|slice:":4" %}
+            <a href="{% url 'store:productos' %}?cat={{ category.slug }}" style="color: inherit;">
+                <div class="product reveal">
+                    {% with first_prod=category.products.first %}
+                        {% if first_prod and first_prod.image %}
+                        <img src="{{ first_prod.image.url }}" alt="{{ category.name }}">
+                        {% endif %}
+                    {% endwith %}
+                    <small>0{{ forloop.counter }} · CATEGORÍA</small>
+                    <h3>{{ category.name }}</h3>
+                </div>
+            </a>
+            {% empty %}
+            <div class="product reveal"><small>01 · RESGUARDO</small><h3>Cajas fuertes</h3></div>
+            <div class="product reveal"><small>02 · INDUSTRIAL</small><h3>Bóvedas & puertas</h3></div>
+            <div class="product reveal"><small>03 · HOTELERO</small><h3>Soluciones hoteleras</h3></div>
+            <div class="product reveal"><small>04 · ESPECIALIZADO</small><h3>Proyectos especiales</h3></div>
+            {% endfor %}
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;" class="reveal">
+            <a href="{% url 'store:productos' %}" class="btn primary">Ver todo el catálogo ({{ products_count|default:"46+" }} productos)</a>
+        </div>
+
+        <div class="stats reveal">
+            <div class="stat"><b>1975</b><span>Fundación de Fulton Safe</span></div>
+            <div class="stat"><b>1,350 m²</b><span>Superficie de producción declarada</span></div>
+            <div class="stat"><b>46+</b><span>Productos publicados actualmente</span></div>
+        </div>
+    </div>
+</section>
+
+<section id="historia">
+    <div class="wrap story">
+        <div class="reveal">
+            <div class="kicker">Desde 1975</div>
+            <h2>Experiencia que se nota.</h2>
+            <p class="quote">“Ofrecer a nuestros clientes un servicio de total calidad que supera por mucho las expectativas.”</p>
+            <small>— Ing. Miguel Bretón Nieto, fundador</small>
+        </div>
+        <div class="timeline reveal">
+            <div class="event">
+                <b>1975</b>
+                <div><strong>El origen</strong><br>Fulton Safe es fundada por el ingeniero Miguel Bretón.</div>
+            </div>
+            <div class="event">
+                <b>Hoy</b>
+                <div><strong>Fabricación + tecnología</strong><br>La empresa combina fabricación, diseño, consultoría y sistemas de cerraduras mecánicas y digitales.</div>
+            </div>
+            <div class="event">
+                <b>Próximo</b>
+                <div><strong>Una marca más visible</strong><br>El nuevo sitio convierte esa experiencia en una identidad digital contemporánea y orientada a proyectos.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contacto" class="contact">
+    <div class="wrap">
+        <div class="contactbox reveal">
+            <div>
+                <div class="kicker">Hablemos de su proyecto</div>
+                <h2>La seguridad empieza con una conversación.</h2>
+                <p>Solicita asesoría para seleccionar, diseñar o fabricar la solución adecuada.</p>
+                <div class="contact-list">
+                    <a href="tel:+523338534399">+52 33 3853 4399</a>
+                    <a href="tel:+523332802543">+52 33 3280 2543</a>
+                    <a href="mailto:ventas@fultonsafe.com">ventas@fultonsafe.com</a>
+                    <span>Av. Zoquipan No. 90, Atemajac del Valle, Zapopan</span>
+                </div>
+            </div>
+            <form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Solicitud preparada ✓'">
+                <input aria-label="Nombre" placeholder="Nombre">
+                <input type="email" aria-label="Email" placeholder="Correo electrónico">
+                <input aria-label="Teléfono" placeholder="Teléfono">
+                <textarea aria-label="Mensaje" placeholder="Cuéntanos qué necesitas"></textarea>
+                <button>Solicitar asesoría</button>
+            </form>
+        </div>
+    </div>
+</section>
 {% endblock %}

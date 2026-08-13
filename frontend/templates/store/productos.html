@@ -1,61 +1,57 @@
-{% extends 'store/base.html' %}
+{% extends "store/base.html" %}
 {% load static %}
 
-{% block page_id %}productos{% endblock %}
+{% block title %}Catálogo de Productos | Fulton Safe{% endblock %}
 
 {% block content %}
-<section class="page-hero">
-  <div class="container">
-    <div class="eyebrow">Catálogo</div>
-    <h1>Productos Fulton Safe</h1>
-    <p class="text-muted" style="max-width:640px;">Cajas fuertes, cofres, bóvedas y accesorios de seguridad fabricados en México. Filtra por categoría, precio o disponibilidad.</p>
-  </div>
+<section class="page-header reveal">
+    <div class="wrap">
+        <div class="eyebrow">Catálogo Completo</div>
+        <h1>Productos de Seguridad</h1>
+        <p class="lead">Soluciones certificadas para resguardo de valores y control de acceso.</p>
+    </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <div class="catalog-layout">
-      <!-- FILTROS -->
-      <aside class="filters-panel">
-        <div class="filter-group">
-          <h4>Buscar</h4>
-          <input type="text" class="input-field" id="searchInput" placeholder="Nombre o modelo..." style="width:100%;">
+<section style="padding-top: 0;">
+    <div class="wrap">
+        <!-- Categories Filter -->
+        <div class="reveal" style="margin-bottom: 40px; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 15px;">
+            <a href="{% url 'store:productos' %}" class="btn {% if not current_category %}primary{% else %}secondary{% endif %}">Todos</a>
+            {% for category in categories %}
+            <a href="{% url 'store:productos' %}?cat={{ category.slug }}" class="btn {% if current_category.id == category.id %}primary{% else %}secondary{% endif %}" style="white-space: nowrap;">
+                {{ category.name }}
+            </a>
+            {% endfor %}
         </div>
-        <div class="filter-group">
-          <h4>Categoría</h4>
-          <label class="filter-option"><input type="radio" name="cat" value="" checked> Todas las categorías</label>
-          <div id="catFilters"></div>
-        </div>
-        <div class="filter-group">
-          <h4>Precio máximo</h4>
-          <input type="range" min="1000" max="17000" step="500" value="17000" class="price-range" id="priceRange">
-          <div class="price-range-values"><span>$1,000</span><span id="priceValue">$17,000+</span></div>
-        </div>
-        <div class="filter-group">
-          <h4>Disponibilidad</h4>
-          <label class="filter-option"><input type="checkbox" id="onlyStock"> Solo con existencia</label>
-        </div>
-        <button class="btn btn-ghost btn-block" id="clearFilters">Limpiar filtros</button>
-      </aside>
 
-      <!-- GRID -->
-      <div>
-        <div class="products-toolbar">
-          <span class="results-count" id="resultsCount">Mostrando productos</span>
-          <div class="toolbar-controls">
-            <select class="select-field" id="sortSelect">
-              <option value="relevance">Ordenar por relevancia</option>
-              <option value="price-asc">Precio: menor a mayor</option>
-              <option value="price-desc">Precio: mayor a menor</option>
-              <option value="rating">Mejor calificados</option>
-              <option value="name">Nombre A-Z</option>
-            </select>
-          </div>
+        <div class="product-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+            {% for product in products %}
+            <div class="product reveal" style="min-height: 340px; display: flex; flex-direction: column;">
+                <a href="{% url 'store:producto' product.id %}" style="color: inherit; flex-grow: 1;">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <img src="{% static 'store/images/placeholder.jpg' %}" alt="Placeholder">
+                    {% endif %}
+                    <small>{{ product.category.name|upper }}</small>
+                    <h3>{{ product.name }}</h3>
+                </a>
+                <div style="margin-top: 15px; display: flex; justify-content: space-between; align-items: center;">
+                    <span style="font-weight: 700;">${{ product.price }}</span>
+                    <form action="{% url 'store:cart_add' product.id %}" method="post">
+                        {% csrf_token %}
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="btn primary" style="padding: 8px 15px; font-size: 0.8rem; cursor: pointer;">Añadir</button>
+                    </form>
+                </div>
+            </div>
+            {% empty %}
+            <div style="grid-column: 1 / -1; padding: 60px 0; text-align: center;" class="reveal">
+                <p style="color: var(--muted); font-size: 1.2rem;">No se encontraron productos en esta categoría.</p>
+                <a href="{% url 'store:productos' %}" class="btn secondary" style="margin-top: 15px; display: inline-block;">Ver todo el catálogo</a>
+            </div>
+            {% endfor %}
         </div>
-        <div class="product-grid" id="productGrid"></div>
-        <div class="pagination" id="pagination"></div>
-      </div>
     </div>
-  </div>
 </section>
 {% endblock %}
