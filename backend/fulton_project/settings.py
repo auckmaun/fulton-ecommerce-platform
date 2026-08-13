@@ -37,7 +37,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'django_vite',
     'apps.store',
 ]
 
@@ -118,22 +117,13 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [
-    BASE_DIR.parent / "frontend/dist",
+    BASE_DIR / 'static',
 ]
 
 # Media files (uploaded by user)
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
-# Django Vite Settings
-DJANGO_VITE = {
-    "default": {
-        "dev_mode": DEBUG,
-        "dev_server_host": "127.0.0.1",
-        "dev_server_port": 5173,
-        "manifest_path": BASE_DIR.parent / "frontend" / "dist" / "manifest.json",
-    }
-}
 
 
 # Email

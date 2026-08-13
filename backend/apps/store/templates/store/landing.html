@@ -1,16 +1,19 @@
-{% load django_vite %}
+{% load static %}
 <!DOCTYPE html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fulton Safe - App</title>
+    <title>Fulton Safe - Landing</title>
     
-    <!-- Vite HMR and Assets -->
-    {% vite_hmr_client %}
-    {% vite_asset 'src/landing/main.js' %}
+    <!-- Static Assets -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <h1>Bienvenido a Fulton Safe</h1>
+      <p>Landing Page Básica</p>
+    </div>
+    <script src="{% static 'js/main.js' %}"></script>
   </body>
 </html>
