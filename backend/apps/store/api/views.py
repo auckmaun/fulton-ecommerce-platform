@@ -1,5 +1,5 @@
 from rest_framework import generics
-from .models import Category, Product
+from apps.store.models import Category, Product
 from .serializers import CategorySerializer, ProductSerializer
 
 class CategoryListAPIView(generics.ListAPIView):
