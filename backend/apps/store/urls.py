@@ -9,6 +9,7 @@ from .views import (
     CheckoutView,
     CartAddView,
     CartRemoveView,
+    chatbot_rag_view,
 )
 
 app_name = 'store'
@@ -23,4 +24,5 @@ urlpatterns = [
     path('checkout/', CheckoutView.as_view(), name='checkout'),
     path('cart/add/<int:product_id>/', CartAddView.as_view(), name='cart_add'),
     path('cart/remove/<int:product_id>/', CartRemoveView.as_view(), name='cart_remove'),
+    path('api/chatbot/', chatbot_rag_view, name='chatbot_rag'),
 ]

@@ -7,5 +7,7 @@ class StoreConfig(AppConfig):
     verbose_name = 'Tienda'
 
     def ready(self):
-        from utils.ngrok import start_ngrok
-        start_ngrok()
+        import sys
+        if 'runserver' in sys.argv:
+            from utils.ngrok import start_ngrok
+            start_ngrok()

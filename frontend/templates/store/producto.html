@@ -6,39 +6,48 @@
 {% block content %}
 <section class="page-header reveal" style="padding-bottom: 20px;">
     <div class="wrap">
-        <div class="eyebrow"><a href="{% url 'store:productos' %}" style="text-decoration: underline;">Catálogo</a> / {{ product.category.name }}</div>
+        <div class="eyebrow"><a href="{% url 'store:productos' %}" style="text-decoration: underline;">Catálogo</a> / {{
+            product.category.name }}</div>
         <h1 style="font-size: clamp(2rem, 4vw, 3.5rem); margin-bottom: 10px;">{{ product.name }}</h1>
     </div>
 </section>
 
 <section style="padding-top: 0; padding-bottom: 60px;">
-    <div class="wrap" style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;">
-        <div class="product-image reveal" style="background: white; border-radius: 12px; padding: 40px; text-align: center; border: 1px solid var(--line);">
+    <div class="wrap product-detail-grid">
+        <div class="product-image reveal">
             {% if product.image %}
-                <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width: 100%; height: auto;">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
             {% else %}
-                <img src="{% static 'store/images/placeholder.jpg' %}" alt="Placeholder" style="max-width: 100%; height: auto;">
+            <img src="{% static 'store/images/placeholder.jpg' %}" alt="Placeholder">
             {% endif %}
         </div>
         <div class="product-info reveal">
-            <h2 style="font-size: 2.5rem; margin-top: 0;">${{ product.price }} <span style="font-size: 1rem; color: var(--muted); font-weight: normal;">MXN + IVA</span></h2>
-            
+            <h2 style="font-size: 2.5rem; margin-top: 0;">${{ product.price }} <span
+                    style="font-size: 1rem; color: var(--muted); font-weight: normal;">MXN + IVA</span></h2>
+
             <p style="font-size: 1.1rem; line-height: 1.6; margin: 20px 0; color: #4d5962;">
                 {{ product.description|default:"Sin descripción disponible." }}
             </p>
-            
-            <div style="background: #f9faf8; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid var(--line);">
-                <div style="margin-bottom: 10px;"><strong>Disponibilidad:</strong> {% if product.stock > 0 %}En stock ({{ product.stock }} disponibles){% else %}<span style="color: red;">Agotado</span>{% endif %}</div>
+
+            <div
+                style="background: #f9faf8; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid var(--line);">
+                <div style="margin-bottom: 10px;"><strong>Disponibilidad:</strong> {% if product.stock > 0 %}En stock
+                    ({{ product.stock }} disponibles){% else %}<span style="color: red;">Agotado</span>{% endif %}</div>
                 <div style="margin-bottom: 10px;"><strong>Envío:</strong> A todo México</div>
                 <div><strong>Instalación:</strong> Incluida en zona metropolitana (sujeto a cotización)</div>
             </div>
 
             <form action="{% url 'store:cart_add' product.id %}" method="post" style="display: flex; gap: 15px;">
                 {% csrf_token %}
-                <input type="number" name="quantity" value="1" min="1" max="{{ product.stock|default:'99' }}" style="width: 80px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 1.1rem; text-align: center;">
-                <button type="submit" class="btn primary" style="flex-grow: 1; font-size: 1.1rem;" {% if product.stock <= 0 %}disabled{% endif %}>
-                    Añadir al Carrito
-                </button>
+                <input type="number" name="quantity" value="1" min="1" max="{{ product.stock|default:'99' }}"
+                    style="width: 80px; padding: 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 1.1rem; text-align: center;">
+                {% if product.stock %}
+                <button type="submit" class="btn primary" style="flex-grow: 1; font-size: 1.1rem;">Añadir al
+                    Carrito</button>
+                {% else %}
+                <button type="submit" class="btn primary" style="flex-grow: 1; font-size: 1.1rem;" disabled>Añadir al
+                    Carrito</button>
+                {% endif %}
             </form>
         </div>
     </div>
